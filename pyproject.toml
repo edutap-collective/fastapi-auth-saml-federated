@@ -87,6 +87,10 @@ addopts = "-ra -m 'not integration'"
 markers = ["integration: needs live redis/postgres (make test-integration)"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+# Explicit, because pytest-asyncio warns when it is unset and `filterwarnings = ["error"]`
+# turns that warning into a session-wide INTERNALERROR. No fixture here sets a scope, so
+# "function" changes nothing today and matches pytest-asyncio's announced future default.
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]
 filterwarnings = [
     "error",
